@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How AppManager handles installed apps, backup files, cloud access, ads and purchases, and how to delete data or revoke access.">
+  <meta name="description" content="How AppManager handles installed apps, backup files, cloud access, ads and purchases, and how to manage backups or revoke access.">
   <title>AppManager Privacy Policy · 轻应用管理隐私政策</title>
   <style>
     * { box-sizing: border-box }
@@ -47,30 +47,30 @@
 
     <h2>账号、授权和使用限制</h2>
     <ul>
-      <li><strong>Google 云端硬盘</strong>通过 Google 授权，使用 <code>drive.file</code> 访问应用创建或你明确授权的文件。应用读取所选账号名称及云端硬盘用户标识，核对账号，并在 AppManager 文件夹中创建、列出、读取、写入或按你的要求删除备份。</li>
+      <li><strong>Google 云端硬盘</strong>通过 Google 授权，使用 <code>drive.file</code> 访问应用创建或你明确授权的文件。应用读取所选账号名称及云端硬盘用户标识，核对账号，并在 AppManager 文件夹中创建、列出、读取和管理备份。</li>
       <li><strong>Microsoft OneDrive</strong>通过微软登录，使用 <code>Files.ReadWrite.AppFolder</code> 管理应用专用文件夹内的备份。账号及文件夹标识用于确认连接。</li>
       <li><strong>WebDAV</strong>使用你提供的 HTTPS 目录、用户名和应用密码连接指定服务器，备份保存在该目录下的 AppManager 文件夹中。</li>
     </ul>
     <p>Google 和微软的授权服务或 SDK 管理令牌的获取与续期。应用使用访问令牌执行已授权的操作，包括你开启的后台任务。用于重新定位账号的标识、WebDAV 密码和续传地址使用 Android Keystore 中的密钥加密保存在本机。连接信息还包括账号显示标签、远端标识或 WebDAV 地址及用户名。</p>
     <p>轻应用管理使用及向其他应用转移从 Google API 获得的信息时，遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服务用户数据政策</a>，包括“有限使用”（Limited Use）要求。Google 云端硬盘数据仅用于你授权的备份和恢复管理。我们不出售已安装应用清单、备份或 Google API 用户数据，不将其提供给广告服务，也不用于广告定向或训练人工智能模型。</p>
 
-    <h2>停止备份、删除数据和撤回授权</h2>
+    <h2>备份保留与撤回授权</h2>
     <ul>
-      <li>可在云备份中关闭自动任务。若要删除云端备份，建议先删除本次安装创建的记录，再断开连接。删除可能不可恢复。其他记录或待处理任务仍需的文件会保留。</li>
-      <li>断开连接会取消本机计划并清除本机绑定和续传信息。断开连接或卸载都不会删除云端文件。应用不设云端自动到期日。其他设备的备份、残留文件及回收站内容请在存储服务中管理。服务商的保留规则仍适用。</li>
-      <li>可在 <a href="https://myaccount.google.com/connections">Google 账号的第三方连接</a>中选择 AppManager 并移除访问权限，在微软账号或组织的应用权限页撤销授权，或在 WebDAV 服务器上注销应用密码。撤权不会删除已存文件。</li>
-      <li>可在 Android 设置中清除应用存储或卸载以移除本机应用数据。另行导出、分享或由系统备份的副本需在相应位置删除。</li>
+      <li>你可以在云备份中关闭自动任务，管理本次安装创建的备份。其他备份或待处理任务仍需的文件会保留。</li>
+      <li>断开连接会取消本机计划并清除本机绑定和续传信息。断开连接或卸载后，文件仍保存在你的云盘中，应用不设自动到期日。其他设备的备份、残留文件及回收站内容请在存储服务中管理。服务商的保留规则仍适用。</li>
+      <li>可在 <a href="https://myaccount.google.com/connections">Google 账号的第三方连接</a>中选择 AppManager 并移除访问权限，在微软账号或组织的应用权限页撤销授权，或在 WebDAV 服务器上注销应用密码。撤权后已存文件仍由你管理。</li>
+      <li>清除应用存储或卸载应用会清除本机应用数据。导出、分享或由系统备份的副本由你在相应位置管理。</li>
     </ul>
 
     <h2>局域网安装</h2>
     <p>手动启动服务后，能访问设备地址的其他设备可以通过未加密的 HTTP 上传 APK 和文件名。安装包会暂存在本机缓存中。请仅在可信网络使用，核对安装请求，用完关闭服务。可通过 Android 设置清除应用缓存。</p>
 
     <h2>广告、订阅和第三方</h2>
-    <p>Google AdMob 提供横幅和可选激励广告。广告 SDK 可在启动时初始化并预加载广告，即使你没有观看广告。它可能处理 IP 地址及由此推测的大致位置、广告等设备标识符、应用和广告互动及诊断信息，用于广告投放、衡量效果和防范欺诈。可在 Android 的广告设置中管理相关选项。</p>
+    <p>Google AdMob 提供横幅和可选激励广告。广告 SDK 可在启动时初始化并预加载广告，即使你没有观看广告。广告 SDK 会收集和分享 IP 地址、广告 ID 等设备标识符、应用和广告互动、崩溃日志以及其他诊断信息，用于广告投放、效果分析和防范欺诈。IP 地址可用于推测大致位置。可在 Android 的广告设置中管理相关选项。</p>
     <p>Google Play 处理付款和订阅。应用通过 Google Play 账单服务核验购买记录、签名、购买令牌和订阅状态，并在本机缓存权益状态。可在 <a href="https://play.google.com/store/account/subscriptions">Google Play 订阅</a>中取消续订，卸载不会取消订阅。第三方按各自政策处理和保留数据，请参阅 <a href="https://policies.google.com/privacy">Google 隐私政策</a>、<a href="https://privacy.microsoft.com/privacystatement">微软隐私声明</a>或所选 WebDAV 服务的说明。</p>
 
     <h2>儿童、政策变更与联系</h2>
-    <p>本应用不以儿童为目标用户。如担心儿童信息被处理，或希望查询、更正、删除开发者持有的数据，请联系 <a href="mailto:helloworldchao@outlook.com">helloworldchao@outlook.com</a>。我们会使用你的邮箱和来信内容处理请求。请勿发送密码、令牌或备份文件。政策变更会在本页公布并更新生效日期。</p>
+    <p>本应用不以儿童为目标用户。如有隐私方面的问题，包括涉及儿童信息的问题，请联系 <a href="mailto:helloworldchao@outlook.com">helloworldchao@outlook.com</a>。我们会使用你的邮箱和来信内容回复咨询。请勿发送密码、令牌或备份文件。政策变更会在本页公布并更新生效日期。</p>
   </article>
   <article id="en" lang="en">
     <nav aria-label="Page navigation"><a href="/appmanager/">← AppManager</a><a href="#zh" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
@@ -89,30 +89,30 @@
 
     <h2>Accounts, permissions and limits on use</h2>
     <ul>
-      <li><strong>Google Drive.</strong> Google authorization grants <code>drive.file</code> access to files AppManager creates or you explicitly authorize. AppManager reads the selected account name and Drive user identifier to verify the account. It creates, lists, reads and writes backups in the AppManager folder and deletes them at your request.</li>
+      <li><strong>Google Drive.</strong> Google authorization grants <code>drive.file</code> access to files AppManager creates or you explicitly authorize. AppManager reads the selected account name and Drive user identifier to verify the account. It creates, lists, reads and manages backups in the AppManager folder.</li>
       <li><strong>Microsoft OneDrive.</strong> Microsoft sign-in grants <code>Files.ReadWrite.AppFolder</code> to manage backups in the app folder. Account and folder identifiers verify the connection.</li>
       <li><strong>WebDAV.</strong> The HTTPS directory, username and app password you supply connect AppManager to your server. Backups go in the AppManager folder under that directory.</li>
     </ul>
     <p>Google and Microsoft authorization services or SDKs handle token acquisition and renewal. AppManager uses access tokens for authorized operations, including background tasks you enable. It encrypts the account lookup identifiers, WebDAV password and resumable upload URLs on your device with an Android Keystore key. Connection settings also include an account label and remote identifier or your WebDAV address and username.</p>
     <p>AppManager’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We use Drive data only to manage the backups and restores you authorize. We do not sell installed app inventories, backups or Google API user data, share them with advertising services, or use them to target ads or train AI models.</p>
 
-    <h2>Stop backups, delete data and revoke access</h2>
+    <h2>Backup retention and revoking access</h2>
     <ul>
-      <li>Turn off automatic tasks in Cloud backup. To remove cloud backups, delete records created by this installation before disconnecting. Deletion may be permanent. Files needed by another record or pending transfer are retained.</li>
+      <li>You can turn off automatic tasks and manage backups created by this installation in Cloud backup. Files still needed by another backup or pending transfer are retained.</li>
       <li>Disconnecting cancels local schedules and clears the local connection and upload session details. Disconnecting or uninstalling leaves cloud files in place. AppManager sets no automatic expiry. Manage other devices’ backups, remaining files and trash directly with the storage provider. Its retention rules apply.</li>
       <li>To revoke access, select AppManager in <a href="https://myaccount.google.com/connections">Google Account connections</a> and remove access, revoke consent in your Microsoft account or organization’s app permissions, or disable the WebDAV app password on your server. Revocation leaves existing files in place.</li>
-      <li>Clear app storage in Android settings or uninstall to remove local app data. Delete exported files, shared copies and system backups separately where they are stored.</li>
+      <li>Clearing app storage in Android settings or uninstalling the app clears local app data. Manage exported files, shared copies and system backups where they are stored.</li>
     </ul>
 
     <h2>Local network installation</h2>
     <p>When you start the server, other devices that can reach its address can send APK files and filenames over unencrypted HTTP. Uploaded files are cached on your device. Use a trusted network, review installation requests and stop the server when finished. Android settings let you clear the app cache.</p>
 
     <h2>Advertising, subscriptions and third parties</h2>
-    <p>Google AdMob provides banner and optional rewarded ads. Its SDK can initialize and preload ads at startup even if you do not watch one. It may process your IP address and inferred approximate location, device identifiers such as the advertising ID, app and ad interactions, and diagnostics to deliver and measure ads and prevent fraud. You can manage advertising choices in Android settings.</p>
+    <p>Google AdMob provides banner and optional rewarded ads. Its SDK can initialize and preload ads at startup even if you do not watch one. The SDK collects and shares IP addresses, device identifiers such as the advertising ID, app and ad interactions, crash logs and other diagnostics for advertising, analytics and fraud prevention. IP addresses may be used to infer approximate location. You can manage advertising choices in Android settings.</p>
     <p>Google Play handles payments and subscriptions. AppManager uses Play Billing to check purchase records, signatures, purchase tokens and subscription status, then caches entitlement status locally. Cancel renewal in <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a>. Uninstalling does not cancel a subscription. Providers handle and retain data under their own policies. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a> or your WebDAV provider’s terms.</p>
 
     <h2>Children, changes and contact</h2>
-    <p>AppManager is not directed to children. For concerns about a child’s information or to request access, correction or deletion of data held by the developer, email <a href="mailto:helloworldchao@outlook.com">helloworldchao@outlook.com</a>. We use your address and message to respond. Please omit passwords, tokens and backup files. We will post policy changes here with a revised effective date.</p>
+    <p>AppManager is not directed to children. For privacy questions, including concerns about a child’s information, email <a href="mailto:helloworldchao@outlook.com">helloworldchao@outlook.com</a>. We use your address and message to respond. Please omit passwords, tokens and backup files. We will post policy changes here with a revised effective date.</p>
   </article>
 </main>
 </body>
