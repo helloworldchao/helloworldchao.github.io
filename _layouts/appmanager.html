@@ -1,0 +1,111 @@
+{% assign t = page.copy %}{% assign langs = 'de:Deutsch|en:English|es:Español|fil:Filipino|fr:Français|vi:Tiếng Việt|ru:Русский|ar:العربية|bn:বাংলা|ko:한국어|zh:简体中文|ja:日本語' | split: '|' %}{% assign base = '/appmanager/' %}{% assign home = 'https://helloworldchao.tech/appmanager/' %}{% assign store = 'https://play.google.com/store/apps/details?id=tech.helloworldchao.appmanager&amp;hl=' | append: page.lang %}{% assign policy = '/appmanager/privacy.html' %}{% if page.lang == 'zh' %}{% assign policy = policy | append: '#zh' %}{% endif %}<!doctype html>
+<html lang="{{ page.lang }}" dir="{% if page.lang == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+<meta charset="utf-8">
+{% if page.lang == 'en' %}<meta name="google-site-verification" content="wYwvRIn1TfnhJe3tp8h0D7JCbNGe-XPWHzzf3F7otco" />{% endif %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>{{ page.product }} · {{ t.title | escape }} {{ t.accent | escape }}</title>
+<meta name="description" content="{{ t.intro | escape }}">
+<meta property="og:title" content="{{ page.product }} · {{ t.title | escape }} {{ t.accent | escape }}">
+<meta property="og:description" content="{{ t.intro | escape }}">
+<meta property="og:type" content="website">
+<link rel="canonical" href="{{ home }}{{ page.path_suffix }}">
+<link rel="alternate" hreflang="x-default" href="{{ home }}">
+{% for item in langs %}{% assign tag = item | split: ':' | first %}<link rel="alternate" hreflang="{{ tag }}" href="{{ home }}{% unless tag == 'en' %}{{ tag }}/{% endunless %}">
+{% endfor %}
+<link rel="icon" type="image/png" href="{{ base }}ic_launcher.png">
+<link rel="stylesheet" href="{{ base }}product.css">
+<script>
+(function () {
+  const root = '/appmanager/';
+  const key = 'appmanager.locale';
+  const supported = '{{ langs | join: "|" }}'.split('|').map(item => item.split(':')[0]);
+  function match(value) {
+    const first = (value || '').toLowerCase().split(/[-_]/)[0];
+    if (first === 'tl') return 'fil';
+    return supported.includes(first) ? first : '';
+  }
+  let saved = '';
+  try { saved = match(localStorage.getItem(key)); } catch {}
+  const explicit = match(new URLSearchParams(location.search).get('lang'));
+  const lang = explicit || saved || (navigator.languages || [navigator.language]).map(match).find(Boolean) || 'en';
+  if (explicit) { try { localStorage.setItem(key, explicit); } catch {} }
+  if ((explicit || location.pathname === root) && lang !== document.documentElement.lang) {
+    location.replace(root + (lang === 'en' ? '' : lang + '/') + location.hash);
+  }
+})();
+</script>
+<script src="{{ base }}language.js" defer></script>
+</head>
+<body id="top">
+<header class="bar">
+  <div class="wrap nav">
+    <a class="brand" href="#top">{{ page.product }} <span dir="ltr">v2.2.0</span></a>
+    <nav><a href="#features">{{ t.features }}</a><a href="#backup">{{ t.backup }}</a><a href="#faq">{{ t.faq }}</a></nav>
+    <div class="tools">
+      <a class="privacy" href="{{ policy }}">{{ t.privacy }}</a>
+      <details class="language">
+        <summary><span class="sr">{{ t.language }} </span><span>{{ page.native }}</span></summary>
+        <div class="menu">
+          {% for item in langs %}{% assign pair = item | split: ':' %}{% assign tag = pair[0] %}
+          <a lang="{{ tag }}" dir="auto" hreflang="{{ tag }}" href="{{ base }}{% if tag == 'en' %}?lang=en{% else %}{{ tag }}/{% endif %}"{% if tag == page.lang %} aria-current="page"{% endif %}>{{ pair[1] }}</a>
+          {% endfor %}
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <img class="logo" src="{{ base }}ic_launcher.png" width="120" height="120" alt="{{ page.product }}" fetchpriority="high">
+      <h1>{{ t.title | escape }}{% unless page.lang == 'zh' or page.lang == 'ja' %} {% endunless %}<span>{{ t.accent | escape }}</span></h1>
+      <p>{{ t.intro | escape }}</p>
+      <div class="buttons">
+        <a class="play" href="{{ store }}">{{ t.download }} <span aria-hidden="true">↗</span></a>
+        <a class="explore" href="#features">{{ t.explore }} <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+  <section id="features" aria-label="{{ t.features }}" class="wrap highlights">
+    <article><h2>{{ t.manageTitle }}</h2><p>{{ t.manageText }}</p></article>
+    <article><h2>{{ t.batchTitle }}</h2><p>{{ t.batchText }}</p></article>
+    <article><h2>{{ t.wifiTitle }}</h2><p>{{ t.wifiText }}</p></article>
+  </section>
+  <section id="backup">
+    <div class="wrap plans">
+      <div>
+        <h2>{{ t.planTitle }}</h2>
+        <p class="lead">{{ t.planText }}</p>
+        <ol>
+          <li><h3>{{ t.choose }}</h3><p>{{ t.chooseText }}</p></li>
+          <li><h3>{{ t.schedule }}</h3><p>{{ t.scheduleText }}</p></li>
+          <li><h3>{{ t.restore }}</h3><p>{{ t.restoreText }}</p></li>
+        </ol>
+      </div>
+      <div class="storage">
+        <h3>{{ t.storage }}</h3>
+        <div id="storage-phone"><h4>{{ t.local }}</h4><p>{{ t.localText }}</p></div>
+        <div id="storage-drive"><h4>Google Drive</h4><p>{{ t.driveText | escape | replace: 'drive.file', '<code dir="ltr">drive.file</code>' }}</p></div>
+        <div id="storage-one"><h4>Microsoft OneDrive</h4><p>{{ t.oneText }}</p></div>
+        <div id="storage-dav"><h4>WebDAV</h4><p>{{ t.davText }}</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="wrap faq">
+    <h2>{{ t.faqTitle }}</h2>
+    <div>
+      {% for i in (1..4) %}{% assign q = 'q' | append: i %}{% assign a = 'a' | append: i %}
+      <details><summary>{{ t[q] }}<span aria-hidden="true"></span></summary><p>{{ t[a] }}</p></details>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+<footer><div class="wrap bottom">
+  <a class="brand" href="{{ store }}">{{ page.product }} <span dir="ltr">Android</span></a>
+  <a href="{{ policy }}">{{ t.privacy }}</a>
+  <a class="up" href="#top">{{ t.top }} <span aria-hidden="true">↑</span></a>
+</div></footer>
+</body>
+</html>
